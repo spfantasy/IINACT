@@ -1,4 +1,4 @@
-﻿<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
     <PropertyGroup>
         <Authors>Usagi</Authors>
         <Company>Dezent</Company>
@@ -21,6 +21,12 @@
         <LangVersion>12</LangVersion>
         <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
         <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <!-- FFXIV_ACT_Plugin SDK used at compile time. Defaults to the bundled upstream copy;
+         pass -p:FfxivActSdkPath=... to build against a different (e.g. regional) SDK. -->
+    <PropertyGroup>
+        <FfxivActSdkPath Condition="'$(FfxivActSdkPath)' == ''">..\external_dependencies\SDK\</FfxivActSdkPath>
     </PropertyGroup>
 
     <ItemGroup>
@@ -47,31 +53,31 @@
             <Private>False</Private>
         </Reference>
         <Reference Include="FFXIV_ACT_Plugin.Common">
-            <HintPath>..\external_dependencies\SDK\FFXIV_ACT_Plugin.Common.dll</HintPath>
+            <HintPath>$(FfxivActSdkPath)FFXIV_ACT_Plugin.Common.dll</HintPath>
             <Private>False</Private>
         </Reference>
         <Reference Include="FFXIV_ACT_Plugin.Config">
-            <HintPath>..\external_dependencies\SDK\FFXIV_ACT_Plugin.Config.dll</HintPath>
+            <HintPath>$(FfxivActSdkPath)FFXIV_ACT_Plugin.Config.dll</HintPath>
             <Private>False</Private>
         </Reference>
         <Reference Include="FFXIV_ACT_Plugin.Logfile">
-            <HintPath>..\external_dependencies\SDK\FFXIV_ACT_Plugin.Logfile.dll</HintPath>
+            <HintPath>$(FfxivActSdkPath)FFXIV_ACT_Plugin.Logfile.dll</HintPath>
             <Private>False</Private>
         </Reference>
         <Reference Include="FFXIV_ACT_Plugin.Memory">
-            <HintPath>..\external_dependencies\SDK\FFXIV_ACT_Plugin.Memory.dll</HintPath>
+            <HintPath>$(FfxivActSdkPath)FFXIV_ACT_Plugin.Memory.dll</HintPath>
             <Private>False</Private>
         </Reference>
         <Reference Include="FFXIV_ACT_Plugin.Network">
-            <HintPath>..\external_dependencies\SDK\FFXIV_ACT_Plugin.Network.dll</HintPath>
+            <HintPath>$(FfxivActSdkPath)FFXIV_ACT_Plugin.Network.dll</HintPath>
             <Private>False</Private>
         </Reference>
         <Reference Include="FFXIV_ACT_Plugin.Parse">
-            <HintPath>..\external_dependencies\SDK\FFXIV_ACT_Plugin.Parse.dll</HintPath>
+            <HintPath>$(FfxivActSdkPath)FFXIV_ACT_Plugin.Parse.dll</HintPath>
             <Private>False</Private>
         </Reference>
         <Reference Include="FFXIV_ACT_Plugin.Resource">
-            <HintPath>..\external_dependencies\SDK\FFXIV_ACT_Plugin.Resource.dll</HintPath>
+            <HintPath>$(FfxivActSdkPath)FFXIV_ACT_Plugin.Resource.dll</HintPath>
             <Private>False</Private>
         </Reference>
     </ItemGroup>

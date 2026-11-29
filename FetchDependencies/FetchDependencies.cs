@@ -31,36 +31,29 @@ public class FetchDependencies
         if (!NeedsUpdate(pluginPath))
             return;
 
-        if (IsChinese)
+        // NOTE (CN build): the community FFXIV_ACT_Plugin fork served by
+        // cninact.diemoe.net (2.7.4.9) predates the Memory.Models.Global layout that IINACT
+        // 2.10 compiles against, and lacks the private members this wrapper reads
+        // (_dataCollection, _processManager, Region, ...). It therefore cannot be loaded at
+        // all, so this build always uses the official FFXIV_ACT_Plugin. Chinese packet
+        // parsing still works because Machina is switched to GameRegion.Chinese and the CN
+        // opcode table is used.
+        if (!File.Exists(pluginZipPath))
         {
-            // The CN mirror publishes the merged FFXIV_ACT_Plugin.dll itself, not a zip.
-            // There is nothing to extract here: Patcher.MainPlugin() unpacks the Costura-bundled
-            // companion assemblies (Logfile/Memory/Network/...) out of this DLL further down.
-            if (File.Exists(pluginZipPath))
-                File.Delete(pluginZipPath);
-
-            DownloadFile(PluginUrlChinese, pluginPath);
+            DownloadPlugin(pluginZipPath);
         }
-        else
-        {
-            if (!File.Exists(pluginZipPath))
-            {
-                DownloadPlugin(pluginZipPath);
-            }
 
-            try
-            {
-                ZipFile.ExtractToDirectory(pluginZipPath, DependenciesDir, true);
-            }
-            catch (InvalidDataException)
-            {
-                File.Delete(pluginZipPath);
-                DownloadPlugin(pluginZipPath);
-                ZipFile.ExtractToDirectory(pluginZipPath, DependenciesDir, true);
-            }
+        try
+        {
+            ZipFile.ExtractToDirectory(pluginZipPath, DependenciesDir, true);
+        }
+        catch (InvalidDataException)
+        {
             File.Delete(pluginZipPath);
+            DownloadPlugin(pluginZipPath);
+            ZipFile.ExtractToDirectory(pluginZipPath, DependenciesDir, true);
         }
-
+        File.Delete(pluginZipPath);
         foreach (var deucalionDll in Directory.GetFiles(DependenciesDir, "deucalion*.dll"))
             File.Delete(deucalionDll);
 
@@ -82,7 +75,7 @@ public class FetchDependencies
             
             using var cancelAfterDelay = new CancellationTokenSource(TimeSpan.FromSeconds(3));
             var remoteVersionString = HttpClient
-                                      .GetStringAsync(IsChinese ? VersionUrlChinese : VersionUrlGlobal,
+                                      .GetStringAsync(VersionUrlGlobal,
                                                       cancelAfterDelay.Token).Result;
             var remoteVersion = new Version(remoteVersionString);
             return remoteVersion > plugin.Version;
@@ -97,7 +90,7 @@ public class FetchDependencies
     {
         try
         {
-            DownloadFile(IsChinese ? PluginUrlChinese : PluginUrlGlobal, pluginZipPath);
+            DownloadFile(PluginUrlGlobal, pluginZipPath);
         }
         catch
         {
