@@ -30,23 +30,36 @@ public class FetchDependencies
         
         if (!NeedsUpdate(pluginPath))
             return;
-        
-        if (!File.Exists(pluginZipPath))
-        {
-            DownloadPlugin(pluginZipPath);
-        }
 
-        try
+        if (IsChinese)
         {
-            ZipFile.ExtractToDirectory(pluginZipPath, DependenciesDir, true);
+            // The CN mirror publishes the merged FFXIV_ACT_Plugin.dll itself, not a zip.
+            // There is nothing to extract here: Patcher.MainPlugin() unpacks the Costura-bundled
+            // companion assemblies (Logfile/Memory/Network/...) out of this DLL further down.
+            if (File.Exists(pluginZipPath))
+                File.Delete(pluginZipPath);
+
+            DownloadFile(PluginUrlChinese, pluginPath);
         }
-        catch (InvalidDataException)
+        else
         {
+            if (!File.Exists(pluginZipPath))
+            {
+                DownloadPlugin(pluginZipPath);
+            }
+
+            try
+            {
+                ZipFile.ExtractToDirectory(pluginZipPath, DependenciesDir, true);
+            }
+            catch (InvalidDataException)
+            {
+                File.Delete(pluginZipPath);
+                DownloadPlugin(pluginZipPath);
+                ZipFile.ExtractToDirectory(pluginZipPath, DependenciesDir, true);
+            }
             File.Delete(pluginZipPath);
-            DownloadPlugin(pluginZipPath);
-            ZipFile.ExtractToDirectory(pluginZipPath, DependenciesDir, true);
         }
-        File.Delete(pluginZipPath);
 
         foreach (var deucalionDll in Directory.GetFiles(DependenciesDir, "deucalion*.dll"))
             File.Delete(deucalionDll);
