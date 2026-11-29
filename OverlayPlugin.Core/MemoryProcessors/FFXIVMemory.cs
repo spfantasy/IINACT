@@ -26,7 +26,7 @@ namespace RainbowMage.OverlayPlugin.MemoryProcessors
 
         // The "international" version always uses the most recent.
         private static Version globalVersion = new Version(99, 0);
-        private static Version cnVersion = new Version(6, 2);
+        private static Version cnVersion = new Version(7, 5);
         private static Version koVersion = new Version(6, 1);
 
         public FFXIVMemory(TinyIoCContainer container)
@@ -154,7 +154,7 @@ namespace RainbowMage.OverlayPlugin.MemoryProcessors
         }
 
         /// <summary>
-        /// バッファの長さだけメモリを読み取ってバッファに格納
+        /// バッファの長さだけメモリを読み取ってバッファに格�?
         /// </summary>
         public unsafe bool Peek(IntPtr address, byte[] buffer)
         {
@@ -192,10 +192,10 @@ namespace RainbowMage.OverlayPlugin.MemoryProcessors
         }
 
         /// <summary>
-        /// メモリから4バイト読み取り32ビットIntegerとして返す
+        /// メモリか�?バイト読み取�?2ビットIntegerとして返�?
         /// </summary>
         /// <param name="address">読み取る位置</param>
-        /// <param name="offset">オフセット</param>
+        /// <param name="offset">オフセッ�?/param>
         /// <returns></returns>
         public unsafe int GetInt32(IntPtr address, int offset = 0)
         {
