@@ -1,15 +1,12 @@
 {
-    "Author": "Usagi",
-    "Name": "IINACT",
-    "Punchline": "A parsing plugin.",
-    "RepoUrl": "https://github.com/marzent/IINACT",
-    "Description": "A plugin to run the FFXIV_ACT_Plugin in an ACT-like environment with a heavily modified port of Overlay Plugin for modern .NET",
+    "Author": "Usagi; CN build",
+    "Name": "IINACT (CN)",
+    "Punchline": "A parsing plugin. 国服修复版",
+    "RepoUrl": "https://github.com/spfantasy/IINACT",
+    "Description": "在 ACT 风格环境中运行 FFXIV_ACT_Plugin。国服修复：cactbot 内存签名/结构体更新至 7.x、cnVersion 7.5；ACT 依赖走 NewMoe 国服 release。",
     "InternalName": "IINACT",
     "ApplicableVersion": "2026.11.25.0000.0000",
-    "Tags": [
-        "parsing",
-        "plugin",
-        "ACT"
-    ],
-    "IconUrl": "https://raw.githubusercontent.com/marzent/IINACT/master/images/icon.png"
+    "Tags": [ "parsing", "plugin", "ACT" ],
+    "IconUrl": "https://raw.githubusercontent.com/marzent/IINACT/master/images/icon.png",
+    "AcceptsFeedback": false
 }
