@@ -170,7 +170,9 @@ public partial class FfxivActPluginWrapper : IDisposable
         DataCollectionSettings = new DataCollectionSettingsEventArgs
         {
             LogFileFolder = ActGlobals.oFormActMain.LogFilePath,
-            RegionID = Region.Global,
+            // CN build: StartScan() re-applies this region to Machina, overwriting the plugin's
+            // own SetRegion call - with Global no CN packet can be decoded (no damage events).
+            RegionID = Region.Chinese,
             ProcessID = Environment.ProcessId
         };
         settingsMediator.DataCollectionSettings = DataCollectionSettings;
