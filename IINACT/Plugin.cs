@@ -73,7 +73,7 @@ public sealed class Plugin : IDalamudPlugin
         NotificationManager = notificationManager;
         Log = pluginLog;
 
-        OpcodeManager.Instance.SetRegion(GameRegion.Chinese); // CN build: pin region, ClientLanguage is undefined on CN
+        OpcodeManager.Instance.SetRegion(DataManager.Language.ToString() == "ChineseSimplified" ? GameRegion.Chinese : GameRegion.Global);
 
         var createZoneDownHookManager = Task.Run(() 
             => new ZoneDownHookManager(NotificationManager, GameInteropProvider));
@@ -85,7 +85,7 @@ public sealed class Plugin : IDalamudPlugin
         
         var fetchDeps =
             new FetchDependencies.FetchDependencies(Version, PluginInterface.AssemblyLocation.Directory!.FullName,
-                                                    true, HttpClient); // CN build: always use the CN FFXIV_ACT_Plugin build
+                                                    DataManager.Language.ToString() == "ChineseSimplified", HttpClient);
         
         fetchDeps.GetFfxivPlugin();
         
