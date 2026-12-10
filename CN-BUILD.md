@@ -41,3 +41,8 @@ matches the new game version (Dalamud refuses to load a plugin whose ApplicableV
     dotnet build IINACT/IINACT.csproj -c Release -p:DalamudLibPath="%APPDATA%\XIVLauncherCN\addon\Hooks\dev\"
 
 `NuGet.config` adds the goatcorp feed; credentials come from `%GITHUB_TOKEN%`.
+## Upstream PR #169 (TTS updates)
+
+Merged from `marzent/IINACT` PR #169 (`TTS updates`, by djc5166): SAPI voice selection
+(`SapiVoice`), TTS volume, playback device, concurrent playback, and Google-TTS fallback under Wine.
+The CN-specific changes above are unaffected; this only adds the voice picker in the IINACT window.
